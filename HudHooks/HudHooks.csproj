@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>HudHooks</RootNamespace>
+    <AssemblyName>HudHooks</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+  </PropertyGroup>
+
+  <!--
+    Mal.Mdk2.References resolves the game binaries from the Steam install, or from an
+    mdk.ini / HudHooks.mdk.local.ini next to this csproj. Mal.Mdk2.ModAnalyzers is left out
+    on purpose: it enforces Mod API limits that do not apply to a plugin.
+  -->
+
+  <ItemGroup>
+    <Reference Include="netstandard" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mal.Mdk2.References" Version="2.2.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2">
+      <Private>False</Private>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
