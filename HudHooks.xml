@@ -5,7 +5,7 @@
   <FriendlyName>HUD Hooks</FriendlyName>
   <Author>VanirDev</Author>
   <Tooltip>Lets mods hide the crosshair and hold ESC while their own screen is open.</Tooltip>
-  <Description>Gives mods control over parts of the HUD that the Mod API does not expose, over a single mod message channel. A mod claims a named token while its own screen is open and releases it when the screen closes.
+  <Description>Gives mods control over parts of the HUD that the Mod API does not expose, over a mod message channel.
 
     Hooks available so far:
     - Hide the in-world crosshair.
@@ -14,8 +14,6 @@
     Tokens are tracked per screen, so several mods can hold hooks at the same time without interfering with each other, and the HUD returns to normal once the last token is released. Pressing ESC twice within half a second always opens the pause menu, so a mod that fails to release its token cannot lock you out.
 
     The plugin does nothing on its own. Install it when a mod you use asks for it. Mods keep working without it, just without the hooks.
-
-    Source and mod side helper: https://github.com/VanirDev/se-plugin-hudhooks
   </Description>
   <SourceDirectories>
     <Directory>HudHooks</Directory>
