@@ -2,8 +2,10 @@ using HarmonyLib;
 using Sandbox;
 using Sandbox.Game;
 using Sandbox.Game.Multiplayer;
+using Sandbox.Game.World;
 using Sandbox.Graphics.GUI;
 using VRage.Input;
+using VRage.Utils;
 
 namespace HudHooks.Patches
 {
@@ -15,7 +17,7 @@ namespace HudHooks.Patches
         public static bool Prefix(MyGuiScreenBase screen)
         {
             if (screen == null)
-                return false;
+                return true;
 
             var mainMenuType = MyPerGameSettings.GUI.MainMenu;
             if (mainMenuType == null || screen.GetType() != mainMenuType)
@@ -24,7 +26,10 @@ namespace HudHooks.Patches
             if (!HudState.IsAnyInterceptActive)
                 return true;
 
-            if (!MyInput.Static.IsNewKeyPressed(MyKeys.Escape))
+            // Both ways MyGuiScreenGamePlay opens the menu, keyboard and controller.
+            var context = MySession.Static?.ControlledEntity?.ControlContext ?? MyStringId.NullOrEmpty;
+            if (!MyInput.Static.IsNewKeyPressed(MyKeys.Escape) &&
+                !MyControllerHelper.IsControl(context, MyControlsSpace.MAIN_MENU))
                 return true;
 
             if (!HudState.TryConsumeEscape())
