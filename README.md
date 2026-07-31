@@ -1,4 +1,4 @@
-# HudHooks
+# HUD Hooks
 
 A [Pulsar](https://github.com/SpaceGT/Pulsar) plugin for Space Engineers that lets mods take over
 parts of the HUD the Mod API does not expose. A mod claims a token while its own screen is open,
