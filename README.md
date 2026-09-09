@@ -8,6 +8,8 @@ Hooks available so far:
 
 - Hide the in-world crosshair.
 - Intercept ESC, so the pause menu does not open on top of the mod's screen.
+- Close (and optionally save the state of) the terminal.
+- Re-open the terminal where it was saved.
 
 Tokens are tracked per screen, so several mods can hold hooks at the same time without interfering
 with each other. The HUD returns to normal once the last token is released.
@@ -17,18 +19,30 @@ The plugin does nothing on its own. Install it from the Pulsar plugin list when 
 ## Mod message API
 
 - Message id: `2735914000`
-- Payload: `VRage.MyTuple<string, bool, bool>`, meaning `(token, open, interceptEscape)`
 - Sent with `MyAPIGateway.Utilities.SendModMessage`
+
+### HUD hooks
+
+- Payload: `VRage.MyTuple<string, bool, bool>`, meaning `(token, open, interceptEscape)`
 
 The token is chosen by the mod and should be unique per screen, for example
 `"MyAwesomeMod:CraftingMenu"`. It is compared as an ordinal, case sensitive string. Send
 `(token, true, intercept)` to claim, `(token, false, false)` to release. Repeated sends are
 harmless.
 
+### Terminal Open/Closes
+
+- Payload: `VRage.MyTuple<string, int>`, meaning `(token, command)`
+
+Commands, sent as `(token, command)`:
+
+- `(token, 0)` — Closes the terminal if it is open. `token` input is ignored.
+- `(token, 1)` — Saves the current page and interacted block/group under `token`, then closes it. Does nothing if the terminal is not open.
+- `(token, 2)` — Re-opens the terminal at the page and block/group saved under `token`. The saved state can only be used once before being removed. Does nothing if nothing was saved under that token, or the terminal is already open.
+
 ### Mod side usage
 
-[`ModApi/HudHooksApi.cs`](ModApi/HudHooksApi.cs) wraps the two calls. Copy it into your mod
-project, it needs nothing beyond `Sandbox.ModAPI`.
+Copy [`ModApi/HudHooksApi.cs`](ModApi/HudHooksApi.cs) into your mod, and call any of the static methods contained within.
 
 ```csharp
 using HudHooks.ModApi;
@@ -42,14 +56,28 @@ public override void OnScreenClosed()
 {
     HudHooksApi.NotifyClosed("MyAwesomeMod:CraftingMenu");
 }
+
+public void OnCloseTerminalButtonPress()
+{
+    HudHooksApi.CloseTerminal();
+}
+
+public void OnButtonPressToOpenOtherGUI()
+{
+    HudHooksApi.SaveAndCloseTerminal("MyAwesomeMod:CraftingMenu");
+}
+
+public void OnOtherGUIClose()
+{
+    HudHooksApi.ReopenTerminal("MyAwesomeMod:CraftingMenu");
+}
 ```
 
-Pair every open with a close. Wrap the screen lifecycle in `try` / `finally` so an exception
-cannot leave a token behind. If the plugin is not installed the messages are ignored and the mod
-still works, just without the hooks.
+For `NotifyOpened`/`NotifyClosed` as well as `SaveAndCloseTerminal`/`ReopenTerminal`, always pair the first call with the second. Always wrap the screen lifecycle in `try` / `finally` so an exception cannot leave a token behind. If the plugin is not installed the messages are ignored and the mod still works, just without the hooks.
 
-Pressing ESC twice within 500 ms opens the pause menu regardless of the intercept, so a mod that
-fails to release its token cannot lock the player out.
+`CloseTerminal` is safe to call at any point.
+
+Pressing ESC twice within 500 ms opens the pause menu regardless of the intercept, so a mod that fails to release its token cannot lock the player out.
 
 ## Patches
 

@@ -84,11 +84,7 @@ namespace HudHooks
         public static void OnModMessage(object payload)
         {
             if (!(payload is MyTuple<string, bool, bool> message))
-            {
-                MyLog.Default.WriteLineAndConsole(
-                    $"{Plugin.Name}: ignoring mod message of type {payload?.GetType().FullName ?? "null"}");
                 return;
-            }
 
             var token = message.Item1;
             if (string.IsNullOrEmpty(token))

@@ -40,5 +40,33 @@ namespace HudHooks.ModApi
 
             utilities.SendModMessage(ModMessageId, new MyTuple<string, bool, bool>(token, open, interceptEscape));
         }
+
+        /// <summary>
+        /// Closes the terminal menu if it is currently open. Does nothing if it is already closed.
+        /// </summary>
+        public static void CloseTerminal()
+        {
+            MyAPIGateway.Utilities.SendModMessage(ModMessageId, new MyTuple<string, int>("", 0));
+        }
+
+        /// <summary>
+        /// Saves which page and block/group the terminal is currently showing, then closes it.
+        /// Note that for groups, a button will call the terminal action for every block, so add a check to ensure this is only called once per group call or the state will be overridden with empty data.
+        /// Pair with <see cref="ReopenTerminal"/> using the same token to restore it later. Does nothing if the it is not open.
+        /// </summary>
+        /// <param name="token">Identifier unique to this save, for example "MyMod:OtherUI".</param>
+        public static void SaveAndCloseTerminal(string token)
+        {
+            MyAPIGateway.Utilities.SendModMessage(ModMessageId, new MyTuple<string, int>(token, 1));
+        }
+
+        /// <summary>
+        /// Reopens the terminal at the page and block/group saved under <paramref name="token"/> by <see cref="SaveAndCloseTerminal"/>.
+        /// Each save can only be reopened once before being removed. Does nothing if nothing was saved under that token, or the it is already open.
+        /// </summary>
+        public static void ReopenTerminal(string token)
+        {
+            MyAPIGateway.Utilities.SendModMessage(ModMessageId, new MyTuple<string, int>(token, 2));
+        }
     }
 }

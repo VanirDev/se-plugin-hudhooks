@@ -28,6 +28,7 @@ namespace HudHooks
                 try
                 {
                     MyAPIGateway.Utilities.RegisterMessageHandler(HudState.ModMessageId, HudState.OnModMessage);
+                    MyAPIGateway.Utilities.RegisterMessageHandler(HudState.ModMessageId, TerminalState.OnModMessage);
                     _modMessageHandlerRegistered = true;
                 }
                 catch (Exception ex)
@@ -43,6 +44,7 @@ namespace HudHooks
                 try
                 {
                     MyAPIGateway.Session.OnSessionReady += HudState.OnSessionReady;
+                    MyAPIGateway.Session.OnSessionReady += TerminalState.Clear;
                     _sessionReadyHooked = true;
                 }
                 catch (Exception ex)
@@ -64,9 +66,15 @@ namespace HudHooks
             try
             {
                 if (_modMessageHandlerRegistered)
+                {
                     MyAPIGateway.Utilities?.UnregisterMessageHandler(HudState.ModMessageId, HudState.OnModMessage);
+                    MyAPIGateway.Utilities?.UnregisterMessageHandler(HudState.ModMessageId, TerminalState.OnModMessage);
+                }
                 if (_sessionReadyHooked && MyAPIGateway.Session != null)
+                {
                     MyAPIGateway.Session.OnSessionReady -= HudState.OnSessionReady;
+                    MyAPIGateway.Session.OnSessionReady -= TerminalState.Clear;
+                }
             }
             catch
             {
@@ -77,6 +85,7 @@ namespace HudHooks
             _sessionReadyHooked = false;
             _sessionHookFailureLogged = false;
             HudState.Clear();
+            TerminalState.Clear();
         }
     }
 }
