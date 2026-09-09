@@ -39,6 +39,7 @@ Commands, sent as `(token, command)`:
 - `(token, 0)` — Closes the terminal if it is open. `token` input is ignored.
 - `(token, 1)` — Saves the current page and interacted block/group under `token`, then closes it. Does nothing if the terminal is not open.
 - `(token, 2)` — Re-opens the terminal at the page and block/group saved under `token`. The saved state can only be used once before being removed. Does nothing if nothing was saved under that token, or the terminal is already open.
+- `(token, 3)` — Releases the save state saved under `token`, similar to above, just without re-opening the terminal.
 
 ### Mod side usage
 
@@ -71,11 +72,16 @@ public void OnOtherGUIClose()
 {
     HudHooksApi.ReopenTerminal("MyAwesomeMod:CraftingMenu");
 }
+
+public void OnOtherGUICloseFast()
+{
+    HudHooksApi.ReleaseSavedTerminal("MyAwesomeMod:CraftingMenu");
+}
 ```
 
 For `NotifyOpened`/`NotifyClosed` as well as `SaveAndCloseTerminal`/`ReopenTerminal`, always pair the first call with the second. Always wrap the screen lifecycle in `try` / `finally` so an exception cannot leave a token behind. If the plugin is not installed the messages are ignored and the mod still works, just without the hooks.
 
-`CloseTerminal` is safe to call at any point.
+`CloseTerminal` and `ReleaseSavedTerminal` is safe to call at any point.
 
 Pressing ESC twice within 500 ms opens the pause menu regardless of the intercept, so a mod that fails to release its token cannot lock the player out.
 

@@ -68,5 +68,14 @@ namespace HudHooks.ModApi
         {
             MyAPIGateway.Utilities.SendModMessage(ModMessageId, new MyTuple<string, int>(token, 2));
         }
+
+        /// <summary>
+        /// Removes the saved terminal with token <paramref name="token"/>, similar to <see cref="ReopenTerminal"/>, just without re-opening the terminal.
+        /// Does nothing if nothing was saved under that token, or the it is already open.
+        /// </summary>
+        public static void ReleaseSavedTerminal(string token)
+        {
+            MyAPIGateway.Utilities.SendModMessage(ModMessageId, new MyTuple<string, int>(token, 3));
+        }
     }
 }

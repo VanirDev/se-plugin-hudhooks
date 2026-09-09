@@ -58,6 +58,15 @@ namespace HudHooks
                     if (!string.IsNullOrEmpty(token))
                         Reopen(token);
                     break;
+                case 3:
+                    if (!string.IsNullOrEmpty(token))
+                    {
+                        lock (SyncRoot)
+                        {
+                            SavedStates.Remove(token);
+                        }
+                    }
+                    break;
                 default:
                     MyLog.Default.WriteLineAndConsole($"{Plugin.Name}: unknown terminal command '{command}'");
                     break;
