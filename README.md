@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> This plugin has largely been superceded by the new mod api methods for custom hud windows introduced by SE 1.211.x
+> 
+> I highly recommend you design any mods to utilise those new features for a vanilla-compatible experience.
+
 # HUD Hooks
 
 A [Pulsar](https://github.com/SpaceGT/Pulsar) plugin for Space Engineers that lets mods take over
